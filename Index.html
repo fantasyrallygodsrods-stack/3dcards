@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fantasy Rally | 3D Model Viewer</title>
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"
+    ></script>
+    <style>
+      :root {            --neon-green: #39ff14;            --neon-pink: #ff00ff;            --bg-dark: #0f0f0f;            --card-bg: #1a1a1a;            --text-gray: #b0b0b0;        }
+      body {            background-color: var(--bg-dark);            color: white;            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;            display: flex;            justify-content: center;            align-items: center;            min-height: 100vh;            margin: 0;        }
+      /* Main Card Layout */        .container {            display: flex;            width: 90%;            max-width: 1100px;            background: var(--card-bg);            border-radius: 20px;            overflow: hidden;            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);            border: 1px solid #333;        }
+      /* Left Side: 3D Viewer */        .viewer-section {            flex: 2;            background: radial-gradient(circle, #2a2a2a 0%, #0f0f0f 100%);            position: relative;            min-height: 500px;        }
+      model-viewer {            width: 100%;            height: 100%;            --poster-color: transparent;        }
+      /* Right Side: Info Panel */        .info-panel {            flex: 1;            padding: 30px;            background: #151515;            border-left: 1px solid #333;            display: flex;            flex-direction: column;        }
+      .section-title {            color: var(--text-gray);            font-size: 0.8rem;            text-transform: uppercase;            letter-spacing: 1.5px;            margin-bottom: 15px;            border-bottom: 1px solid #333;            padding-bottom: 5px;        }
+      /* Reference Image Thumbnail */        .reference-box {            width: 80px;            height: 80px;            background: #222;            border-radius: 10px;            margin-bottom: 25px;            overflow: hidden;            border: 1px solid var(--neon-green);        }
+      .reference-box img {            width: 100%;            height: 100%;            object-fit: cover;        }
+      /* Data Lists */        .data-list {            list-style: none;            padding: 0;            margin: 0 0 25px 0;        }
+      .data-list li {            font-size: 0.9rem;            margin-bottom: 8px;            color: #eee;            display: flex;            align-items: center;        }
+      .data-list li::before {            content: "•";            color: var(--neon-pink);            margin-right: 10px;            font-size: 1.2rem;        }
+      /* Action Buttons */        .format-selector {            background: #222;            padding: 10px;            border-radius: 8px;            display: flex;            justify-content: space-between;            align-items: center;            margin-top: auto;            cursor: pointer;            transition: 0.3s;        }
+      .format-selector:hover {            background: #2a2a2a;        }
+      .download-btn {            background: var(--neon-green);            color: black;            border: none;            padding: 15px;            border-radius: 30px;            font-weight: bold;            text-transform: uppercase;            margin-top: 20px;            cursor: pointer;            display: flex;            justify-content: center;            align-items: center;            gap: 10px;            transition: transform 0.2s;        }
+      .download-btn:hover {            transform: scale(1.02);            filter: brightness(1.1);        }
+      /* Responsive for Mobile */        @media (max-width: 768px) {            .container { flex-direction: column; }            .info-panel { border-left: none; border-top: 1px solid #333; }        }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="viewer-section">
+        <model-viewer
+          src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+          alt="Fantasy Rally Racing Car"
+          auto-rotate
+          camera-controls
+          shadow-intensity="2"
+          exposure="1"
+        >
+        </model-viewer>
+      </div>
+      <div class="info-panel">
+        <h3 class="section-title">Reference Image</h3>
+        <div class="reference-box">
+          <img src="image.png" alt="Reference Car" />
+        </div>
+        <h3 class="section-title">Geometry Information</h3>
+        <ul class="data-list">
+          <li>Vertices: 326,727</li>
+          <li>Faces: 999,714</li>
+          <li>Voxel Resolution: 1024P³</li>
+        </ul>
+        <h3 class="section-title">Texture Information</h3>
+        <ul class="data-list">
+          <li>Texture UV Map: 4096 * 4096</li>
+        </ul>
+        <div class="format-selector">
+          <span>Format</span>
+          <span style="color: var(--neon-green);">glb ></span>
+        </div>
+        <button class="download-btn"><span>⬇</span> Download Model</button>
+      </div>
+    </div>
+  </body>
+</html>
